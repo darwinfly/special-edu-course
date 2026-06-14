@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>門市服務科暑期先修教程 - 特教互動學習網</title>
+  <!-- Google Fonts for friendly, highly legible typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Confetti Canvas for celebration -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <span class="brand-logo" aria-hidden="true">🏪</span>
+        <h1 id="app-title">門市服務科暑期先修教程 <span class="subtitle">特教互動學習網</span></h1>
+      </div>
+      
+      <!-- Accessibility Control Panel -->
+      <div class="accessibility-panel" aria-label="無障礙輔助工具">
+        <button id="btn-tts" class="access-btn" title="語音朗讀開關" aria-pressed="true">
+          <span class="icon" aria-hidden="true">🔊</span> 語音朗讀
+        </button>
+        <div class="text-resizer">
+          <button id="btn-text-dec" class="access-btn" title="縮小字體" aria-label="縮小字體">A-</button>
+          <span id="text-size-indicator" class="size-label">一般字體</span>
+          <button id="btn-text-inc" class="access-btn" title="放大字體" aria-label="放大字體">A+</button>
+        </div>
+        <button id="btn-contrast" class="access-btn" title="高對比/深色模式開關">
+          <span class="icon" aria-hidden="true">🌓</span> 高對比模式
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <!-- Sidebar Navigation -->
+      <nav class="course-sidebar" aria-label="課程週次選擇">
+        <div class="sidebar-header">
+          <h2>課程週次目錄</h2>
+          <div class="progress-info">
+            總進度：<span id="overall-progress">0%</span>
+          </div>
+        </div>
+        <ul id="week-list" class="week-menu">
+          <!-- Dynamically populated -->
+        </ul>
+      </nav>
+
+      <!-- Content Area -->
+      <section class="content-display" aria-labelledby="active-week-title">
+        <!-- Week Header -->
+        <div class="content-header">
+          <div class="week-indicator" id="active-week-badge">第 1 週</div>
+          <h2 id="active-week-title">載入中...</h2>
+        </div>
+
+        <!-- Task Tab Navigation -->
+        <div class="tab-navigation" role="tablist" aria-label="單元學習板塊">
+          <button id="tab-learn" class="tab-button active" role="tab" aria-selected="true" aria-controls="panel-learn">
+            <span class="tab-icon" aria-hidden="true">📖</span> 課程學習
+          </button>
+          <button id="tab-quiz" class="tab-button" role="tab" aria-selected="false" aria-controls="panel-quiz">
+            <span class="tab-icon" aria-hidden="true">⚡</span> 隨堂挑戰
+          </button>
+          <button id="tab-practice" class="tab-button" role="tab" aria-selected="false" aria-controls="panel-practice">
+            <span class="tab-icon" aria-hidden="true">✅</span> 實作檢核
+          </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="tab-content-container">
+          
+          <!-- Learn Panel -->
+          <div id="panel-learn" class="tab-panel active" role="tabpanel" aria-labelledby="tab-learn">
+            <div class="learn-layout">
+              <div class="card slide-card">
+                <div class="slide-illustration" id="slide-emoji" aria-hidden="true">👕</div>
+                <div class="slide-text-wrapper">
+                  <div class="slide-title-bar">
+                    <h3 id="slide-title">主題載入中</h3>
+                    <button id="btn-speak-slide" class="speak-circle-btn" title="朗讀此段文字" aria-label="朗讀此段文字">
+                      <span aria-hidden="true">🔊</span>
+                    </button>
+                  </div>
+                  <p id="slide-text">正在為您準備精彩的課程內容，請稍候...</p>
+                </div>
+              </div>
+              
+              <!-- Slide Navigation Buttons -->
+              <div class="slide-navigation">
+                <button id="btn-prev-slide" class="nav-arrow-btn" aria-label="上一頁">
+                  <span aria-hidden="true">◀</span> 上一頁
+                </button>
+                <div class="slide-indicator">
+                  <span id="current-slide-num">1</span> / <span id="total-slide-num">5</span>
+                </div>
+                <button id="btn-next-slide" class="nav-arrow-btn" aria-label="下一頁">
+                  下一頁 <span aria-hidden="true">▶</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Panel -->
+          <div id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-quiz" style="display: none;">
+            <div class="quiz-layout">
+              <!-- Quiz Status/Progress -->
+              <div class="quiz-header">
+                <div class="quiz-progress-text">題號：<span id="quiz-question-num">1/5</span></div>
+                <div class="quiz-score-badge">已完成本週測驗：<span id="quiz-status-badge" class="badge-pending">尚未通過</span></div>
+              </div>
+
+              <!-- Question Container -->
+              <div class="card question-card">
+                <div class="question-emoji" aria-hidden="true">❓</div>
+                <div class="question-text-wrapper">
+                  <div class="question-title-bar">
+                    <h3 id="quiz-question-text">題目載入中...</h3>
+                    <button id="btn-speak-quiz" class="speak-circle-btn" title="朗讀題目" aria-label="朗讀題目">
+                      <span aria-hidden="true">🔊</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Answer Options -->
+              <div class="options-container">
+                <button id="btn-opt-a" class="option-btn" aria-label="選項 A">
+                  <span class="option-label" aria-hidden="true">A</span>
+                  <span id="opt-a-text" class="option-content">選項 A 內容</span>
+                </button>
+                <button id="btn-opt-b" class="option-btn" aria-label="選項 B">
+                  <span class="option-label" aria-hidden="true">B</span>
+                  <span id="opt-b-text" class="option-content">選項 B 內容</span>
+                </button>
+              </div>
+
+              <!-- Feedback / Explanation Box -->
+              <div id="quiz-feedback-box" class="feedback-card" style="display: none;" role="alert">
+                <div id="feedback-icon" class="feedback-icon" aria-hidden="true">🎉</div>
+                <div class="feedback-text-wrapper">
+                  <h4 id="feedback-title">答對了！</h4>
+                  <p id="feedback-explanation">詳細說明內容...</p>
+                </div>
+                <button id="btn-next-question" class="action-btn-primary">
+                  下一題 <span aria-hidden="true">▶</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Panel -->
+          <div id="panel-practice" class="tab-panel" role="tabpanel" aria-labelledby="tab-practice" style="display: none;">
+            <div class="practice-layout">
+              <div class="practice-instruction-card">
+                <span class="instruction-icon" aria-hidden="true">📝</span>
+                <p>請在實際課堂或實習中練習以下步驟，完成後點選勾選框。你的努力會被記錄下來喔！</p>
+              </div>
+
+              <!-- Checklist Container -->
+              <ul id="practice-checklist" class="practice-list">
+                <!-- Dynamically populated checkboxes -->
+              </ul>
+
+              <!-- Progress bar for current week checklist -->
+              <div class="checklist-progress-container">
+                <div class="checklist-progress-header">
+                  <span>本週實作檢核進度</span>
+                  <span id="checklist-progress-text">0 / 5</span>
+                </div>
+                <div class="checklist-progress-bar-bg" aria-hidden="true">
+                  <div id="checklist-progress-bar-fill" class="checklist-progress-bar-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 特教門市服務科暑期先修互動學習網. 專為特教高一新生設計的友善介面</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

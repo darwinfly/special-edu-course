@@ -1,0 +1,180 @@
+project:
+  name: special-education-interactive-learning-template
+  version: 1.0.0
+  description: "A premium, tablet-friendly, highly interactive, and accessible learning dashboard template designed specifically for special education students."
+
+design_system:
+  typography:
+    fonts:
+      primary: "Noto Sans TC, system-ui, -apple-system, sans-serif"
+      accent: "Fredoka, system-ui, sans-serif"
+    weights:
+      normal: 400
+      medium: 500
+      bold: 700
+      extra_bold: 800
+    scale_variables:
+      root_variable: "--text-scale-factor"
+      zoom_levels:
+        small: 0.85
+        normal: 1.0
+        large: 1.2
+        extra_large: 1.4
+  colors:
+    normal:
+      bg_primary: "#f5f7fa"        # Soft background grey
+      bg_sidebar: "#ffffff"        # Pure white sidebar
+      bg_card: "#ffffff"           # Pure white cards
+      text_main: "#2c3e50"         # Dark charcoal for readability
+      text_muted: "#607d8b"        # Slate grey for subtitles
+      border_color: "#e2e8f0"      # Light grey borders
+      primary: "#4a90e2"           # Pastel Blue
+      primary_light: "#ebf3fc"     # Very soft blue fill
+      success: "#2ecc71"           # Pastel Green
+      success_light: "#eafaf1"     # Very soft green fill
+      warning: "#f1c40f"           # Pastel Yellow/Orange
+      warning_light: "#fef9e7"     # Very soft yellow fill
+      danger: "#e74c3c"            # Pastel Red
+      danger_light: "#fdedec"      # Very soft red fill
+      accent: "#9b59b6"            # Pastel Purple
+      accent_light: "#f5eef8"      # Very soft purple fill
+    high_contrast:
+      bg_primary: "#121212"        # Pure black
+      bg_sidebar: "#1e1e1e"        # Dark grey
+      bg_card: "#1e1e1e"           # Dark grey
+      text_main: "#ffffff"         # Crisp white
+      text_muted: "#e0e0e0"        # Very light grey
+      border_color: "#424242"      # Medium grey borders
+      primary: "#ffe082"           # High contrast soft yellow
+      primary_light: "#2d2613"     # Dark olive yellow
+      success: "#81c784"           # Light green
+      success_light: "#162a19"     # Dark forest green
+      warning: "#ffb74d"           # High contrast orange
+      warning_light: "#2d1e0d"     # Dark brown-orange
+      danger: "#e57373"            # Light red
+      danger_light: "#2d1616"      # Dark maroon
+      accent: "#f06292"            # Light pink-purple
+      accent_light: "#2d131b"      # Dark plum
+  borders_and_shadows:
+    radius_sm: "10px"
+    radius_md: "16px"
+    radius_lg: "24px"
+    shadow_sm: "0 4px 6px -1px rgba(0, 0, 0, 0.05)"
+    shadow_md: "0 10px 15px -3px rgba(0, 0, 0, 0.08)"
+    shadow_lg: "0 20px 25px -5px rgba(0, 0, 0, 0.1)"
+  layout:
+    type: "landscape-split-pane"
+    sidebar_width: "300px"
+    min_touch_target_size: "48px"
+
+accessibility_features:
+  text_to_speech:
+    engine: "Web Speech API (SpeechSynthesis)"
+    language: "zh-TW"
+    default_rate: 0.85             # Slower rate for cognitive comprehension
+    default_pitch: 1.05            # Friendly warm tone
+    rules:
+      - "Always cancel ongoing speech before speaking new content."
+      - "Strip complex emojis from speech string to prevent synthesis bugs."
+  audio_feedback:
+    engine: "Web Audio API (OscillatorNode & GainNode)"
+    sound_effects:
+      correct:
+        description: "Happy major arpeggio chord"
+        notes: [261.63, 329.63, 392.00, 523.25] # C4, E4, G4, C5 played in sequence
+        duration: 0.45 # seconds
+      incorrect:
+        description: "Flat buzzer-like down-sweep"
+        frequency_sweep: [150, 100] # sweeps from 150Hz to 100Hz
+        type: "sawtooth"
+        duration: 0.4 # seconds
+      passed:
+        description: "Celebration fanfare"
+        notes: [523.25, 523.25, 523.25, 659.25, 783.99, 1046.50]
+        durations: [0.1, 0.1, 0.1, 0.2, 0.2, 0.5]
+  visual_effects:
+    celebration:
+      type: "HTML5 Canvas particle confetti"
+      styles:
+        shapes: ["rectangles"]
+        velocity_range: [2, 12]
+        gravity: 0.15
+        fade_out_threshold: 0.7 # Starts fading below 70% height
+        trigger_events:
+          - "Answering a quiz question correctly (small burst)"
+          - "Passing a week's quiz entirely (big corner bursts)"
+          - "Completing the entire weekly checklist (big corner bursts)"
+
+architecture:
+  state_management:
+    persistence_key: "special_edu_store_progress"
+    schema:
+      completedWeeks: "Array of integer IDs (which weeks have completed slides)"
+      quizPassedWeeks: "Dictionary mapping weekId (string) to boolean (has passed quiz)"
+      checkedTasks: "Dictionary mapping weekId (string) to Array of indices (which checklist items are completed)"
+  data_structure:
+    file: "courses.json"
+    schema:
+      type: "array"
+      items:
+        type: "object"
+        required: ["id", "title", "slides", "quiz", "practiceTasks"]
+        properties:
+          id:
+            type: "integer"
+            description: "Sequence number of the learning week"
+          title:
+            type: "string"
+            description: "Topic theme"
+          slides:
+            type: "array"
+            description: "Array of sub-content cards"
+            items:
+              type: "object"
+              properties:
+                title: { type: "string" }
+                emoji: { type: "string" }
+                text: { type: "string" }
+          quiz:
+            type: "array"
+            description: "Array of simplified 2-choice questions"
+            items:
+              type: "object"
+              properties:
+                question: { type: "string" }
+                optionA: { type: "string" }
+                optionB: { type: "string" }
+                answer: { type: "string", enum: ["A", "B"] }
+                explanation: { type: "string" }
+          practiceTasks:
+            type: "array"
+            description: "Array of strings describing physical practice actions to inspect"
+            items: { type: "string" }
+
+  html_template_skeleton: |
+    <!DOCTYPE html>
+    <html lang="zh-Hant">
+    <head>
+      <meta charset="UTF-8">
+      <title>...</title>
+      <link rel="stylesheet" href="index.css">
+    </head>
+    <body>
+      <canvas id="confetti-canvas"></canvas>
+      <div class="app-container">
+        <header class="app-header">
+          <!-- Logo & Accessibility Panel (TTS, Size Adjusters, High Contrast) -->
+        </header>
+        <main class="app-main">
+          <nav class="course-sidebar">
+            <!-- Dynamic Week Lists -->
+          </nav>
+          <section class="content-display">
+            <!-- Active Week Indicator & Tab Headers (Learn, Quiz, Practice) -->
+            <!-- Tab Panels (Slide display / Quiz A-B buttons / Checkbox list) -->
+          </section>
+        </main>
+      </div>
+      <script src="app.js"></script>
+    </body>
+    </html>
